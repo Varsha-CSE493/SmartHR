@@ -9,6 +9,19 @@ hand-written data structure: employees live in a **singly linked list**, attenda
 
 ---
 
+## Live demo
+
+**https://varsha-cse493.github.io/SmartHR/** — the interface running on GitHub Pages.
+
+GitHub Pages can only serve static files, so the hosted demo runs the same logic in the browser:
+`static/js/demo/ds.js` holds the hand-written linked list, dynamic array, queue and stack,
+`static/js/demo/seed.js` mirrors the payroll formula, validation rules and sample dataset, and
+`static/js/demo/system.js` re-implements the service layer, answering the same `/api/*` routes and
+persisting to `localStorage`. The Flask/Python build in `smarthr/` stays the reference
+implementation — run it with `py -3 app.py`.
+
+---
+
 ## Highlights
 
 | Area | What it does |
