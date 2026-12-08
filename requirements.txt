@@ -1,0 +1,5 @@
+# SmartHR runtime dependencies
+Flask>=3.0,<4.0
+
+# Everything else (data structures, algorithms, CSV/JSON handling, HTTP server
+# plumbing) is implemented with the Python standard library.

@@ -1,0 +1,139 @@
+{
+  "activities": [
+    {
+      "id": "ACT-SEED-1",
+      "type": "employee_added",
+      "title": "Employee added",
+      "detail": "EMP012 · Grace Kim joined Finance as Payroll Analyst",
+      "timestamp": "2026-11-30T22:21:17",
+      "undoable": true,
+      "undo": {
+        "op": "delete_employee",
+        "payload": {
+          "employee_id": "EMP012"
+        }
+      },
+      "actor": "HR Admin"
+    },
+    {
+      "id": "ACT-SEED-2",
+      "type": "payroll_generated",
+      "title": "Payroll generated",
+      "detail": "12 salary slips generated for 2026-10",
+      "timestamp": "2026-12-03T22:21:17",
+      "undoable": true,
+      "undo": {
+        "op": "delete_payroll_batch",
+        "payload": {
+          "record_ids": [
+            "PAY-2026-10-EMP001",
+            "PAY-2026-10-EMP002",
+            "PAY-2026-10-EMP003",
+            "PAY-2026-10-EMP004",
+            "PAY-2026-10-EMP005",
+            "PAY-2026-10-EMP006",
+            "PAY-2026-10-EMP007",
+            "PAY-2026-10-EMP008",
+            "PAY-2026-10-EMP009",
+            "PAY-2026-10-EMP010",
+            "PAY-2026-10-EMP011",
+            "PAY-2026-10-EMP012"
+          ]
+        }
+      },
+      "actor": "HR Admin"
+    },
+    {
+      "id": "ACT-SEED-3",
+      "type": "payroll_generated",
+      "title": "Payroll generated",
+      "detail": "12 salary slips generated for 2026-11",
+      "timestamp": "2026-12-06T22:21:17",
+      "undoable": true,
+      "undo": {
+        "op": "delete_payroll_batch",
+        "payload": {
+          "record_ids": [
+            "PAY-2026-11-EMP001",
+            "PAY-2026-11-EMP002",
+            "PAY-2026-11-EMP003",
+            "PAY-2026-11-EMP004",
+            "PAY-2026-11-EMP005",
+            "PAY-2026-11-EMP006",
+            "PAY-2026-11-EMP007",
+            "PAY-2026-11-EMP008",
+            "PAY-2026-11-EMP009",
+            "PAY-2026-11-EMP010",
+            "PAY-2026-11-EMP011",
+            "PAY-2026-11-EMP012"
+          ]
+        }
+      },
+      "actor": "HR Admin"
+    },
+    {
+      "id": "ACT-SEED-4",
+      "type": "attendance_marked",
+      "title": "Attendance marked",
+      "detail": "12 employees marked for 2026-12-08",
+      "timestamp": "2026-12-08T09:12:00",
+      "undoable": true,
+      "undo": {
+        "op": "delete_attendance_bulk",
+        "payload": {
+          "records": [
+            {
+              "employee_id": "EMP001",
+              "date": "2026-12-08"
+            },
+            {
+              "employee_id": "EMP002",
+              "date": "2026-12-08"
+            },
+            {
+              "employee_id": "EMP003",
+              "date": "2026-12-08"
+            },
+            {
+              "employee_id": "EMP004",
+              "date": "2026-12-08"
+            },
+            {
+              "employee_id": "EMP005",
+              "date": "2026-12-08"
+            },
+            {
+              "employee_id": "EMP006",
+              "date": "2026-12-08"
+            },
+            {
+              "employee_id": "EMP007",
+              "date": "2026-12-08"
+            },
+            {
+              "employee_id": "EMP008",
+              "date": "2026-12-08"
+            },
+            {
+              "employee_id": "EMP009",
+              "date": "2026-12-08"
+            },
+            {
+              "employee_id": "EMP010",
+              "date": "2026-12-08"
+            },
+            {
+              "employee_id": "EMP011",
+              "date": "2026-12-08"
+            },
+            {
+              "employee_id": "EMP012",
+              "date": "2026-12-08"
+            }
+          ]
+        }
+      },
+      "actor": "HR Admin"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SmartHR – Employee Payroll & Attendance Management System" />
+  <title>SmartHR · Payroll & Attendance</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cpath d='M20 42c4 3 20 3 24-1 0-9-24-6-24-15 0-7 20-9 24-2' stroke='white' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="1" y="1" width="30" height="30" rx="9" fill="url(#brandGrad)" />
+            <path d="M11 22c2.2 1.6 9.6 1.6 10.6-.6 .9-4.2-11-2.4-11-7.4 0-3.4 9.4-4.2 11.2-1" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none" />
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="32" y2="32">
+                <stop stop-color="#3b82f6" /><stop offset="1" stop-color="#1d4ed8" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>SmartHR</strong>
+          <small>Payroll &amp; Attendance</small>
+        </span>
+      </div>
+
+      <nav class="nav">
+        <span class="nav-label">Workspace</span>
+        <a class="nav-item" href="#/dashboard" data-view="dashboard" aria-label="Dashboard">
+          <span data-icon="grid"></span><span class="nav-text">Dashboard</span>
+        </a>
+        <a class="nav-item" href="#/employees" data-view="employees" aria-label="Employees">
+          <span data-icon="users"></span><span class="nav-text">Employees</span>
+        </a>
+        <a class="nav-item" href="#/attendance" data-view="attendance" aria-label="Attendance">
+          <span data-icon="calendar"></span><span class="nav-text">Attendance</span>
+        </a>
+        <a class="nav-item" href="#/payroll" data-view="payroll" aria-label="Payroll">
+          <span data-icon="wallet"></span><span class="nav-text">Payroll</span>
+        </a>
+
+        <span class="nav-label">Insights</span>
+        <a class="nav-item" href="#/reports" data-view="reports" aria-label="Reports and analytics">
+          <span data-icon="chart"></span><span class="nav-text">Reports</span>
+        </a>
+        <a class="nav-item" href="#/activity" data-view="activity" aria-label="Activity history and undo">
+          <span data-icon="history"></span><span class="nav-text">Activity &amp; Undo</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-card" id="sidebarCard">
+        <div class="sidebar-card-head">
+          <span>Data structures</span>
+          <span class="live-dot" title="Live"></span>
+        </div>
+        <div class="sidebar-metrics">
+          <div><span id="sbEmployees">–</span><small>Linked list nodes</small></div>
+          <div><span id="sbPayroll">–</span><small>Payroll array</small></div>
+          <div><span id="sbQueue">–</span><small>Queue pending</small></div>
+          <div><span id="sbStack">–</span><small>Stack depth</small></div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <span>SmartHR v1.0</span>
+        <span>DS Mini Project</span>
+      </div>
+    </aside>
+
+    <div class="scrim" id="scrim" hidden></div>
+
+    <div class="workspace">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+          <span data-icon="menu"></span>
+        </button>
+        <div class="page-heading">
+          <span class="eyebrow" id="pageEyebrow">Overview</span>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="topbar-actions">
+          <div class="date-chip">
+            <span data-icon="calendar"></span>
+            <span id="todayLabel">—</span>
+          </div>
+          <button class="btn btn-ghost undo-btn" id="undoBtn" disabled>
+            <span data-icon="undo"></span><span>Undo</span>
+          </button>
+          <div class="user-chip">
+            <span class="avatar">HR</span>
+            <span class="user-meta"><strong>HR Admin</strong><small>Administrator</small></span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="view" tabindex="-1">
+        <div class="loading-panel">
+          <div class="spinner"></div>
+          <p>Loading workspace…</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <div id="modalRoot"></div>
+
+  <script src="/static/js/core.js"></script>
+  <script src="/static/js/charts.js"></script>
+  <script src="/static/js/views/dashboard.js"></script>
+  <script src="/static/js/views/employees.js"></script>
+  <script src="/static/js/views/attendance.js"></script>
+  <script src="/static/js/views/payroll.js"></script>
+  <script src="/static/js/views/reports.js"></script>
+  <script src="/static/js/views/activity.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
