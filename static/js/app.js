@@ -9,20 +9,6 @@
 
   const viewElement = () => document.getElementById("view");
 
-  function setSidebarMetrics(stats) {
-    if (!stats) return;
-    const map = {
-      sbEmployees: stats.linked_list_nodes,
-      sbPayroll: stats.payroll_array,
-      sbQueue: stats.queue_size,
-      sbStack: stats.stack_depth,
-    };
-    Object.keys(map).forEach((id) => {
-      const node = document.getElementById(id);
-      if (node) node.textContent = HR.number(map[id]);
-    });
-  }
-
   function setUndoState(undoable) {
     const button = document.getElementById("undoBtn");
     if (!button) return;
@@ -34,7 +20,6 @@
     try {
       const data = await HR.api("/bootstrap");
       HR.state.bootstrap = data;
-      setSidebarMetrics(data.structure_stats);
       setUndoState(data.undoable);
     } catch (error) {
       /* sidebar refresh is non-critical */
