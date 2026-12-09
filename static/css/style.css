@@ -1609,3 +1609,9 @@ body {
   .day-hero-value { font-size: 36px; }
   .day-hero-stats { gap: 18px; }
 }
+
+@media (max-width: 760px) {
+  .card-head { flex-wrap: wrap; }
+  .card-head-actions { width: 100%; }
+  .filter-chips { flex-wrap: wrap; }
+}
