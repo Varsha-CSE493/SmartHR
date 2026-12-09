@@ -1,58 +1,68 @@
-/* SmartHR – attendance management (FIFO queue) */
+/* SmartHR – attendance management */
 (function () {
   "use strict";
 
   const { icon, escapeHtml, formatDate, toast, statusBadge, initials, meter, monthLabel, triggerDownload } = window.HR;
+
+  const FILTERS = ["All", "Present", "Absent", "Leave", "Unmarked"];
 
   const state = {
     date: window.HR.todayISO(),
     month: window.HR.currentMonth(),
     day: null,
     monthData: null,
+    filter: "All",
   };
 
   function shell() {
     return `
-    <div class="grid grid-2-1" style="margin-bottom:16px;align-items:start">
-      <section class="card">
-        <div class="card-head">
+    <section class="day-hero">
+      <div class="day-hero-main">
+        <div class="day-hero-eyebrow">${icon("calendar", 14)} <span id="heroDate">${formatDate(state.date, "long")}</span></div>
+        <div class="day-hero-row">
           <div>
-            <div class="card-title">Daily Attendance</div>
-            <div class="card-sub">Tap a status to record it — each change lands on the undo stack</div>
+            <div class="day-hero-value" id="heroRate">—</div>
+            <div class="day-hero-label">attendance rate</div>
           </div>
-          <div class="card-head-actions">
-            <input class="input" type="date" id="attendanceDate" value="${state.date}" max="${window.HR.todayISO()}" style="width:auto" />
-            <button class="btn btn-primary btn-sm" data-mark-remaining>${icon("check", 14)} Mark remaining present</button>
-          </div>
+          <div class="day-hero-divider"></div>
+          <div class="day-hero-stats" id="heroStats"></div>
         </div>
-        <div class="stat-strip" id="daySummary" style="margin-bottom:14px"></div>
-        <div class="table-wrap" id="dayTable">
-          <div class="loading-panel" style="min-height:180px"><div class="spinner"></div><p>Loading attendance…</p></div>
+      </div>
+      <div class="day-hero-side">
+        <div class="hero-nav">
+          <button class="hero-nav-btn" data-day-prev aria-label="Previous day">${icon("left", 15)}</button>
+          <input class="hero-date-input" type="date" id="attendanceDate" value="${state.date}" max="${window.HR.todayISO()}" aria-label="Attendance date" />
+          <button class="hero-nav-btn" data-day-next aria-label="Next day">${icon("right", 15)}</button>
         </div>
-      </section>
-
-      <section class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Attendance Queue</div>
-            <div class="card-sub">FIFO — first entry submitted is applied first</div>
-          </div>
-          <span class="pill" id="queueCount">${icon("layers", 13)} 0 pending</span>
+        <div class="hero-actions">
+          <button class="btn btn-light btn-sm" data-today>${icon("refresh", 13)} Today</button>
+          <button class="btn btn-light btn-sm" data-mark-remaining>${icon("check", 14)} Mark remaining present</button>
         </div>
-        <div id="queuePanel"></div>
-        <div class="stack" style="gap:8px;margin-top:14px">
-          <button class="btn btn-ghost btn-sm" data-queue-unmarked style="justify-content:flex-start">${icon("plus", 14)} Queue unmarked employees (Present)</button>
-          <button class="btn btn-primary btn-sm" data-process-queue style="justify-content:flex-start">${icon("play", 14)} Process queue in FIFO order</button>
-          <button class="btn btn-ghost btn-sm" data-clear-queue style="justify-content:flex-start">${icon("trash", 14)} Clear pending queue</button>
-        </div>
-        <div class="callout neutral" style="margin-top:12px">
-          ${icon("info", 16)}
-          <span>Entries wait at the rear and are applied from the front — a true queue, not a list.</span>
-        </div>
-      </section>
-    </div>
+      </div>
+    </section>
 
     <section class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Daily Attendance</div>
+          <div class="card-sub">Tap a status to record it — each change lands on the undo stack</div>
+        </div>
+        <div class="card-head-actions">
+          <div class="filter-chips" id="dayFilters">
+            ${FILTERS.map(
+              (name) =>
+                `<button class="chip ${name === state.filter ? "active" : ""}" data-filter="${name}">${name}<span>0</span></button>`
+            ).join("")}
+          </div>
+        </div>
+      </div>
+      <div class="stat-strip" id="daySummary" style="margin-bottom:14px"></div>
+      <div class="table-wrap" id="dayTable">
+        <div class="loading-panel" style="min-height:180px"><div class="spinner"></div><p>Loading attendance…</p></div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:16px">
       <div class="card-head">
         <div>
           <div class="card-title">Monthly Attendance Report</div>
@@ -69,37 +79,33 @@
     </section>`;
   }
 
-  function renderQueue(queue) {
-    const count = document.getElementById("queueCount");
-    count.innerHTML = `${icon("layers", 13)} ${queue.length} pending`;
-    const panel = document.getElementById("queuePanel");
-    if (!queue.length) {
-      panel.innerHTML = `<div class="empty" style="padding:24px 12px">
-        <span class="empty-icon">${icon("layers", 20)}</span>
-        <strong>Queue is empty</strong>
-        <p>Queue unmarked employees to see FIFO processing in action.</p>
-      </div>`;
-      return;
-    }
-    panel.innerHTML = `<div class="queue-strip">
-      ${queue
-        .map(
-          (item, index) => `
-        ${index > 0 ? `<span class="queue-arrow">${icon("arrowRight", 16)}</span>` : ""}
-        <div class="queue-chip ${index === 0 ? "front" : ""}">
-          ${index === 0 ? '<span class="qc-flag">Front</span>' : ""}
-          ${index === queue.length - 1 && queue.length > 1 ? '<span class="qc-flag" style="background:#334155">Rear</span>' : ""}
-          <div class="qc-id">${escapeHtml(item.employee_id)}</div>
-          <div class="qc-name">${escapeHtml(item.name || "")}</div>
-          <div class="qc-tag">${escapeHtml(item.status)} · ${escapeHtml(formatDate(item.date, "short"))}</div>
-        </div>`
-        )
-        .join("")}
-    </div>`;
+  function renderHero(data) {
+    document.getElementById("heroDate").textContent = formatDate(state.date, "long");
+    document.getElementById("heroRate").textContent = `${data.rate.toFixed(1)}%`;
+    document.getElementById("heroStats").innerHTML = `
+      <div><strong>${data.summary.Present}</strong><small>Present</small></div>
+      <div><strong>${data.summary.Absent}</strong><small>Absent</small></div>
+      <div><strong>${data.summary.Leave}</strong><small>On leave</small></div>
+      <div><strong>${data.employees.filter((row) => row.status === "Unmarked").length}</strong><small>Unmarked</small></div>`;
+  }
+
+  function renderFilters(data) {
+    const counts = { All: data.employees.length };
+    ["Present", "Absent", "Leave", "Unmarked"].forEach((name) => {
+      counts[name] = data.employees.filter((row) => row.status === name).length;
+    });
+    document.querySelectorAll("#dayFilters .chip").forEach((chip) => {
+      const name = chip.dataset.filter;
+      chip.classList.toggle("active", name === state.filter);
+      chip.querySelector("span").textContent = counts[name];
+    });
   }
 
   function renderDay(data) {
     state.day = data;
+    renderHero(data);
+    renderFilters(data);
+
     document.getElementById("daySummary").innerHTML = `
       <div><small>Present</small><strong class="text-success">${data.summary.Present}</strong></div>
       <div><small>Absent</small><strong class="text-danger">${data.summary.Absent}</strong></div>
@@ -109,6 +115,17 @@
     const host = document.getElementById("dayTable");
     if (!data.employees.length) {
       host.innerHTML = window.HR.emptyState("users", "No employees yet", "Add employees before marking attendance.");
+      return;
+    }
+
+    const rows = state.filter === "All" ? data.employees : data.employees.filter((row) => row.status === state.filter);
+
+    if (!rows.length) {
+      host.innerHTML = window.HR.emptyState(
+        "users",
+        `No ${state.filter.toLowerCase()} employees`,
+        "Pick another filter to see the rest of the team."
+      );
       return;
     }
 
@@ -123,7 +140,7 @@
         </tr>
       </thead>
       <tbody>
-        ${data.employees
+        ${rows
           .map(
             (row) => `<tr>
           <td>
@@ -236,10 +253,19 @@
     </table>`;
   }
 
+  function shiftDay(offset) {
+    const parts = state.date.split("-").map(Number);
+    const next = new Date(parts[0], parts[1] - 1, parts[2] + offset);
+    const iso = `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, "0")}-${String(next.getDate()).padStart(2, "0")}`;
+    if (iso > window.HR.todayISO()) return;
+    state.date = iso;
+    document.getElementById("attendanceDate").value = iso;
+    refreshDay();
+  }
+
   async function refreshDay() {
     const data = await window.HR.api("/attendance?date=" + state.date);
     renderDay(data);
-    renderQueue(data.queue);
   }
 
   async function refreshMonth() {
@@ -266,6 +292,23 @@
         await refreshMonth();
       });
 
+      root.querySelector("[data-day-prev]").addEventListener("click", () => shiftDay(-1));
+      root.querySelector("[data-day-next]").addEventListener("click", () => shiftDay(1));
+
+      root.querySelector("[data-today]").addEventListener("click", () => {
+        state.date = window.HR.todayISO();
+        document.getElementById("attendanceDate").value = state.date;
+        refreshDay();
+      });
+
+      root.querySelectorAll("#dayFilters .chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          state.filter = chip.dataset.filter;
+          renderFilters(state.day);
+          renderDay(state.day);
+        });
+      });
+
       root.querySelector("[data-mark-remaining]").addEventListener("click", async (event) => {
         const button = event.currentTarget;
         button.disabled = true;
@@ -288,68 +331,6 @@
           window.HR.refreshStructure();
         } catch (error) {
           toast(error.message, "error", "Could not mark attendance");
-        } finally {
-          button.disabled = false;
-        }
-      });
-
-      root.querySelector("[data-queue-unmarked]").addEventListener("click", async (event) => {
-        const button = event.currentTarget;
-        button.disabled = true;
-        try {
-          const unmarked = (state.day ? state.day.employees : []).filter((row) => row.status === "Unmarked");
-          if (!unmarked.length) {
-            toast("No unmarked employees left for this date.", "warn", "Queue not changed");
-            return;
-          }
-          const response = await window.HR.api("/attendance/queue", {
-            method: "POST",
-            body: {
-              date: state.date,
-              entries: unmarked.map((row) => ({ employee_id: row.employee_id, status: "Present" })),
-            },
-          });
-          toast(response.message, "success", "Added to queue");
-          renderQueue(response.queue);
-          window.HR.refreshStructure();
-        } catch (error) {
-          toast(error.message, "error", "Could not queue entries");
-        } finally {
-          button.disabled = false;
-        }
-      });
-
-      root.querySelector("[data-process-queue]").addEventListener("click", async (event) => {
-        const button = event.currentTarget;
-        button.disabled = true;
-        try {
-          const response = await window.HR.api("/attendance/process", { method: "POST" });
-          toast(
-            `${response.count} entr${response.count === 1 ? "y" : "ies"} applied: ${response.processed
-              .map((item) => item.employee_id)
-              .join(" → ")}`,
-            "success",
-            "Queue processed"
-          );
-          await refreshDay();
-          window.HR.refreshStructure();
-        } catch (error) {
-          toast(error.message, "warn", "Queue not processed");
-        } finally {
-          button.disabled = false;
-        }
-      });
-
-      root.querySelector("[data-clear-queue]").addEventListener("click", async (event) => {
-        const button = event.currentTarget;
-        button.disabled = true;
-        try {
-          const response = await window.HR.api("/attendance/queue", { method: "DELETE" });
-          toast(response.message, "success", "Queue cleared");
-          renderQueue(response.queue);
-          window.HR.refreshStructure();
-        } catch (error) {
-          toast(error.message, "warn", "Queue unchanged");
         } finally {
           button.disabled = false;
         }
