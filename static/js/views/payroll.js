@@ -1,4 +1,4 @@
-/* SmartHR – payroll management (dynamic array + sorting) */
+/* SmartHR – payroll management */
 (function () {
   "use strict";
 
@@ -35,9 +35,9 @@
       <div class="card-head" style="padding:18px 20px 0;margin-bottom:12px">
         <div>
           <div class="card-title">Salary Slips</div>
-          <div class="card-sub" id="slipSubtitle">Stored in a dynamic array of payroll records</div>
+          <div class="card-sub" id="slipSubtitle">Every slip for the selected month</div>
         </div>
-        <span class="pill" id="arrayPill">${icon("database", 13)} —</span>
+        <span class="pill" id="arrayPill">${icon("file", 13)} —</span>
       </div>
       <div class="table-wrap flush" id="payrollTable"></div>
     </section>
@@ -47,9 +47,9 @@
         <div class="card-head">
           <div>
             <div class="card-title">Payroll Distribution</div>
-            <div class="card-sub">Net salary per employee, ranked with bubble sort</div>
+            <div class="card-sub">Net salary per employee, highest first</div>
           </div>
-          <span class="pill" id="rankingAlgo">${icon("sort", 13)} Bubble Sort</span>
+          <span class="pill" id="rankingAlgo">${icon("sort", 13)} Top earners</span>
         </div>
         <div id="rankingList"></div>
       </section>
@@ -99,7 +99,7 @@
   function renderTable(data) {
     const host = document.getElementById("payrollTable");
     document.getElementById("slipSubtitle").textContent = `${data.label} · ${data.count} of ${data.employee_count} employees paid`;
-    document.getElementById("arrayPill").innerHTML = `${icon("database", 13)} ${data.count} records in array`;
+    document.getElementById("arrayPill").innerHTML = `${icon("file", 13)} ${data.count} records`;
 
     if (!data.records.length) {
       host.innerHTML = window.HR.emptyState(
@@ -163,9 +163,7 @@
   }
 
   function renderRanking(ranking) {
-    document.getElementById("rankingAlgo").innerHTML = `${icon("sort", 13)} Bubble Sort · ${
-      ranking.comparisons || 0
-    } comparisons`;
+    document.getElementById("rankingAlgo").innerHTML = `${icon("sort", 13)} Top earners`;
     const host = document.getElementById("rankingList");
     if (!ranking.records.length) {
       host.innerHTML = window.HR.emptyState("chart", "Nothing to rank", "Run payroll to rank employees by net salary.");

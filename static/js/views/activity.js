@@ -1,4 +1,4 @@
-/* SmartHR – activity history and undo (LIFO stack) */
+/* SmartHR – activity history and undo */
 (function () {
   "use strict";
 
@@ -18,7 +18,7 @@
 
   function timeline(activities) {
     if (!activities.length) {
-      return window.HR.emptyState("history", "No activity recorded", "Add an employee, mark attendance or run payroll to build the history stack.");
+      return window.HR.emptyState("history", "No activity recorded", "Add an employee, mark attendance or run payroll to build the history.");
     }
     return `<ul class="timeline">${activities
       .map((activity) => {
@@ -35,19 +35,6 @@
         </li>`;
       })
       .join("")}</ul>`;
-  }
-
-  function stackPreview(activities) {
-    if (!activities.length) return `<p class="small muted">Stack is empty.</p>`;
-    return `<div class="viz-stack">${activities
-      .map(
-        (activity, index) => `<div class="viz-stack-item ${index === activities.length - 1 ? "top" : ""}">
-          <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(activity.title)}</span>
-          ${index === activities.length - 1 ? '<span class="vs-top">top / newest</span>' : `<span class="small muted">${escapeHtml(relativeTime(activity.timestamp))}</span>`}
-        </div>`
-      )
-      .join("")}</div>
-    <p class="small muted" style="margin-top:8px">Pop order: newest → oldest. Only reversible operations can be popped.</p>`;
   }
 
   async function doUndo() {
@@ -77,7 +64,7 @@
           <div class="card-head">
             <div>
               <div class="card-title">Operation History</div>
-              <div class="card-sub">Every change is pushed onto the history stack, newest first</div>
+              <div class="card-sub">Every change is recorded here, newest first</div>
             </div>
             <span class="pill">${icon("layers", 13)} ${data.depth} entries</span>
           </div>
@@ -89,7 +76,7 @@
             <div class="card-head">
               <div>
                 <div class="card-title">Undo Latest Operation</div>
-                <div class="card-sub">LIFO — the newest reversible action is popped first</div>
+                <div class="card-sub">The newest reversible action is undone first</div>
               </div>
             </div>
             <div class="callout ${data.undoable ? "neutral" : "warn"}" style="margin-bottom:12px">
@@ -109,26 +96,14 @@
           </section>
 
           <section class="card">
-            <div class="card-head">
-              <div>
-                <div class="card-title">Stack Preview</div>
-                <div class="card-sub">Top of stack pops first</div>
-              </div>
-              <span class="pill">${icon("code", 13)} LIFO</span>
-            </div>
-            ${stackPreview(data.activities.slice(0, 8).reverse())}
-          </section>
-
-          <section class="card">
             <div class="card-head" style="margin-bottom:12px">
               <div><div class="card-title">What Undo restores</div></div>
             </div>
             <div class="stack" style="gap:9px">
-              <div class="between small"><span class="muted">Employee added</span><span>removes the node</span></div>
-              <div class="between small"><span class="muted">Employee deleted</span><span>restores node + history</span></div>
+              <div class="between small"><span class="muted">Employee added</span><span>removes the employee</span></div>
+              <div class="between small"><span class="muted">Employee deleted</span><span>restores the employee and history</span></div>
               <div class="between small"><span class="muted">Employee updated</span><span>restores previous values</span></div>
               <div class="between small"><span class="muted">Attendance / payroll</span><span>reverts the record</span></div>
-              <div class="between small"><span class="muted">Queue operations</span><span>restores queue state</span></div>
             </div>
           </section>
         </div>

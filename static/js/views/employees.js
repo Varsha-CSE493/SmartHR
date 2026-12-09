@@ -1,4 +1,4 @@
-/* SmartHR – employee directory (singly linked list) */
+/* SmartHR – employee directory */
 (function () {
   "use strict";
 
@@ -19,7 +19,7 @@
       <div class="card-head" style="margin-bottom:14px">
         <div>
           <div class="card-title">Employee Directory</div>
-          <div class="card-sub">Records stored in a singly linked list — search, sort and edit in place</div>
+          <div class="card-sub">Search, sort and edit employee records in place</div>
         </div>
         <button class="btn btn-primary" data-add>${icon("plus", 15)} Add Employee</button>
       </div>
@@ -35,9 +35,9 @@
             .join("")}
         </select>
         <select class="select" id="empSort" aria-label="Sort employees">
-          <option value="id" ${state.sort === "id" ? "selected" : ""}>Sort by ID (Insertion)</option>
-          <option value="name" ${state.sort === "name" ? "selected" : ""}>Sort by Name (Insertion)</option>
-          <option value="salary" ${state.sort === "salary" ? "selected" : ""}>Sort by Salary (Bubble)</option>
+          <option value="id" ${state.sort === "id" ? "selected" : ""}>Sort by ID</option>
+          <option value="name" ${state.sort === "name" ? "selected" : ""}>Sort by Name</option>
+          <option value="salary" ${state.sort === "salary" ? "selected" : ""}>Sort by Salary</option>
           <option value="department" ${state.sort === "department" ? "selected" : ""}>Sort by Department</option>
           <option value="join_date" ${state.sort === "join_date" ? "selected" : ""}>Sort by Join Date</option>
         </select>
@@ -52,7 +52,6 @@
       </div>
       <div class="between" style="padding:12px 16px;border-top:1px solid var(--border);background:var(--surface-soft)">
         <span class="small muted" id="employeeMeta">—</span>
-        <span class="pill" id="employeeAlgo">${icon("code", 13)} —</span>
       </div>
     </section>`;
   }
@@ -119,11 +118,7 @@
     const meta = document.getElementById("employeeMeta");
     meta.textContent = `${data.matched} of ${data.total} employees · sorted by ${data.sort.key} ${
       data.sort.direction === "asc" ? "ascending" : "descending"
-    } with ${data.sort.algorithm}`;
-    document.getElementById("employeeAlgo").innerHTML = `${icon(
-      "code",
-      13
-    )} ${data.sort.algorithm} · ${data.sort.comparisons} comparisons · ${data.sort.moves} moves`;
+    }`;
 
     host.querySelectorAll("[data-view]").forEach((button) =>
       button.addEventListener("click", () => openProfile(button.dataset.view))
@@ -168,7 +163,7 @@
 
     const dialog = openModal({
       title: editing ? "Edit employee" : "Add new employee",
-      subtitle: editing ? `${employee.employee_id} · ${employee.name}` : "The record is appended to the employee linked list",
+      subtitle: editing ? `${employee.employee_id} · ${employee.name}` : "Fill in the details to add an employee",
       size: "lg",
       body: `<form id="employeeForm" class="form-grid" novalidate>
         ${field({
@@ -342,8 +337,6 @@
             <div class="between small"><span class="muted">Joined</span><span>${formatDate(employee.join_date)}</span></div>
           </div>
           <div class="stack" style="gap:8px">
-            <div class="between small"><span class="muted">Linked-list node</span><span>#${data.linked_list_index + 1}</span></div>
-            <div class="between small"><span class="muted">Linear search</span><span>${data.search_comparisons} comparison(s)</span></div>
             <div class="between small"><span class="muted">Payroll slips</span><span>${data.payroll.length}</span></div>
           </div>
         </div>
@@ -402,7 +395,7 @@
     const confirmed = await confirmDialog({
       title: `Delete ${employee ? employee.name : employeeId}?`,
       message:
-        "The linked-list node is removed along with this employee's attendance and payroll history. The action is pushed onto the activity stack, so you can restore it with Undo.",
+        "This employee's attendance and payroll history is removed too. You can restore all of it with Undo.",
       confirmLabel: "Delete employee",
       tone: "danger",
     });

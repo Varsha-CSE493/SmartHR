@@ -45,7 +45,7 @@
       <div class="card-head">
         <div>
           <div class="card-title">Daily Attendance</div>
-          <div class="card-sub">Tap a status to record it — each change lands on the undo stack</div>
+          <div class="card-sub">Tap a status to record it — each change can be undone</div>
         </div>
         <div class="card-head-actions">
           <div class="filter-chips" id="dayFilters">
@@ -326,7 +326,7 @@
             },
           });
           const processed = await window.HR.api("/attendance/process", { method: "POST" });
-          toast(`${processed.count} entries processed in FIFO order.`, "success", "Attendance marked");
+          toast(`${processed.count} employees marked present.`, "success", "Attendance marked");
           await refreshDay();
           window.HR.refreshStructure();
         } catch (error) {

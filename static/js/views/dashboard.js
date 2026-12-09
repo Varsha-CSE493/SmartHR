@@ -110,7 +110,7 @@
             <div class="card-sub">Net salary paid across the last six months</div>
           </div>
           <div class="card-head-actions">
-            <span class="pill strong">${icon("database", 13)} ${number(data.structure_stats.payroll_array)} payroll records</span>
+            <span class="pill strong">${icon("wallet", 13)} ${number(data.structure_stats.payroll_array)} payroll records</span>
             <button class="link-btn" data-nav="payroll">Open payroll →</button>
           </div>
         </div>
@@ -194,7 +194,7 @@
         <div class="card-head">
           <div>
             <div class="card-title">Recent Activities</div>
-            <div class="card-sub">Newest first — stored on the activity stack</div>
+            <div class="card-sub">Newest first</div>
           </div>
           <button class="link-btn" data-nav="activity">View all →</button>
         </div>
@@ -227,7 +227,7 @@
           </div>
           <div class="callout neutral" style="margin-top:14px">
             ${icon("info", 16)}
-            <span>${data.structure_stats.linked_list_nodes} linked-list nodes · ${data.structure_stats.queue_size} queued entries · ${data.structure_stats.stack_depth} stack entries.</span>
+            <span>Tip: press <strong>Ctrl + Z</strong> anywhere in the app to undo your last change.</span>
           </div>
         </section>
       </div>
