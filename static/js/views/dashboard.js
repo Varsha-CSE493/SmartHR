@@ -117,7 +117,7 @@
         <div class="chart" id="payrollChart"></div>
         <div class="legend">
           <span class="legend-item"><span class="legend-swatch"></span>Current month</span>
-          <span class="legend-item"><span class="legend-swatch" style="background:#cfe0fd"></span>Previous months</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#ddd0fb"></span>Previous months</span>
           <span class="legend-item" style="margin-left:auto">${escapeHtml(k.payroll_month_label)} total · <strong style="color:var(--text)">${money(k.monthly_payroll)}</strong></span>
         </div>
       </section>
@@ -249,7 +249,7 @@
       data: data.attendance_series,
       labelKey: "label",
       series: [
-        { key: "present", label: "Present", color: "#2563eb" },
+        { key: "present", label: "Present", color: "#7c3aed" },
         { key: "absent", label: "Absent", color: "#dc2626" },
         { key: "leave", label: "Leave", color: "#d97706" },
       ],

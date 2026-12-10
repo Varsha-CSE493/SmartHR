@@ -14,19 +14,19 @@
   --navy-900: #0b1526;
   --navy-800: #101d33;
   --navy-700: #18273f;
-  --accent: #2563eb;
-  --accent-deep: #1d4ed8;
-  --accent-soft: #e8f0ff;
-  --accent-line: #c7dbfe;
-  --bg: #f4f6fb;
+  --accent: #7c3aed;
+  --accent-deep: #6d28d9;
+  --accent-soft: #f3ecff;
+  --accent-line: #e4d8ff;
+  --bg: #faf8ff;
   --surface: #ffffff;
-  --surface-soft: #f8fafc;
-  --border: #e3e9f2;
-  --border-strong: #d3dce9;
-  --text: #0f1b2d;
-  --text-soft: #33425c;
-  --muted: #6b7a90;
-  --muted-light: #93a1b5;
+  --surface-soft: #f8f4ff;
+  --border: #eee6fb;
+  --border-strong: #e0d4f7;
+  --text: #241a3d;
+  --text-soft: #463a63;
+  --muted: #7a6f93;
+  --muted-light: #a297b8;
   --success: #12814a;
   --success-soft: #e8f7ee;
   --danger: #c02828;
@@ -36,7 +36,7 @@
   --radius: 16px;
   --radius-sm: 10px;
   --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
-  --shadow-md: 0 18px 40px -24px rgba(15, 27, 45, 0.35);
+  --shadow-md: 0 18px 40px -24px rgba(58, 30, 100, 0.28);
   --sidebar-width: 264px;
   --font: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system,
     "Helvetica Neue", Arial, sans-serif;
@@ -1614,4 +1614,163 @@ body {
   .card-head { flex-wrap: wrap; }
   .card-head-actions { width: 100%; }
   .filter-chips { flex-wrap: wrap; }
+}
+
+/* =============================================================== pastel violet
+   White workspace, lavender sidebar, lilac accents and a pastel day hero. */
+::selection { background: rgba(124, 58, 237, 0.18); }
+
+* {
+  scrollbar-color: #d3c2f2 transparent;
+}
+*::-webkit-scrollbar-thumb { background: #d3c2f2; background-clip: content-box; }
+
+body {
+  background:
+    radial-gradient(1000px 560px at 98% -10%, #eadfff 0%, rgba(234, 223, 255, 0) 62%),
+    radial-gradient(860px 520px at -8% 102%, #f7ebff 0%, rgba(247, 235, 255, 0) 60%),
+    radial-gradient(760px 420px at 50% 118%, #f1e7ff 0%, rgba(241, 231, 255, 0) 66%),
+    var(--bg);
+}
+
+/* -------------------------------------------------------------------- sidebar */
+.sidebar {
+  background:
+    radial-gradient(120% 60% at 0% 0%, rgba(167, 139, 250, 0.4), transparent 62%),
+    linear-gradient(180deg, #fbf6ff 0%, #f0e6ff 100%);
+  color: #5b4a7a;
+  border-right: 1px solid #e9dcfb;
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.7);
+}
+
+.brand-text strong { color: #3b2a5e; }
+.brand-text small { color: #8b7aa8; }
+.nav-label { color: #a294bd; }
+.nav-item { color: #63557e; }
+.nav-item:hover { background: rgba(124, 58, 237, 0.09); color: #3b2a5e; }
+
+.nav-item.active {
+  background: linear-gradient(90deg, rgba(124, 58, 237, 0.18), rgba(124, 58, 237, 0.03));
+  color: #4c1d95;
+  box-shadow: inset 0 0 0 1px rgba(124, 58, 237, 0.16);
+}
+
+.nav-item.active::before {
+  background: #8b5cf6;
+  box-shadow: 0 0 16px rgba(139, 92, 246, 0.6);
+}
+
+.sidebar-card {
+  background: rgba(255, 255, 255, 0.66);
+  border-color: rgba(124, 58, 237, 0.13);
+}
+.sidebar-card-head { color: #8b7aa8; }
+.sidebar-metrics span { color: #3b2a5e; }
+.sidebar-metrics small,
+.sidebar-footer { color: #8b7aa8; }
+
+/* ------------------------------------------------------------ topbar and bits */
+.topbar { background: rgba(255, 252, 255, 0.85); }
+.avatar { background: linear-gradient(135deg, #b79bf8, #7c3aed); }
+
+.btn-primary { box-shadow: 0 10px 22px -14px rgba(124, 58, 237, 0.85); }
+.btn-soft:hover { background: #e9d9ff; }
+
+.input:focus,
+.select:focus,
+.textarea:focus { box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.14); }
+
+.callout { color: #4c1d95; }
+
+.kpi-icon.slate { background: #f1ecfb; color: #6b5b88; }
+
+.chart-bar.soft { fill: #ddd0fb; }
+.chart-grid { stroke: #f2ebfd; }
+
+.chip:hover { border-color: #cbb2f7; }
+.chip.active { box-shadow: 0 10px 20px -12px rgba(124, 58, 237, 0.9); }
+
+.badge.unmarked { background: #f1ecfb; color: #6b5b88; }
+
+.meter { background: #f1ecfb; }
+
+.stat-strip,
+.table-wrap { border-color: var(--border); }
+table.data tbody td { border-bottom-color: #f4eefc; }
+table.data tbody tr:hover { background: #fbf8ff; }
+
+table.data thead th {
+  background: #faf6ff;
+  color: #857aa0;
+}
+
+.segmented,
+.tab-row { background: #faf6ff; }
+
+.modal-overlay { background: rgba(46, 24, 78, 0.42); }
+.modal { box-shadow: 0 40px 90px -32px rgba(58, 30, 96, 0.5); }
+
+.spinner {
+  border-color: #ece2fb;
+  border-top-color: var(--accent);
+}
+
+.skeleton { background: linear-gradient(90deg, #f3ecfd 25%, #fbf7ff 37%, #f3ecfd 63%); }
+
+.slip-head {
+  background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 60%, #7c3aed 100%);
+}
+.slip-head small { color: #dccdf8; }
+
+/* ---------------------------------------------------------- attendance day hero */
+.day-hero {
+  color: #3b2a5e;
+  border: 1px solid #e3d4fb;
+  background:
+    radial-gradient(640px 320px at 4% -30%, rgba(167, 139, 250, 0.5), transparent 62%),
+    radial-gradient(520px 300px at 98% 132%, rgba(246, 196, 255, 0.45), transparent 60%),
+    linear-gradient(135deg, #f6efff 0%, #ecdcff 56%, #f9f2ff 100%);
+  box-shadow: 0 26px 54px -34px rgba(76, 29, 149, 0.45);
+}
+
+.day-hero::after {
+  background-image:
+    linear-gradient(rgba(124, 58, 237, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 58, 237, 0.08) 1px, transparent 1px);
+}
+
+.day-hero-eyebrow { color: #7a5aa8; }
+.day-hero-value { color: #3b1d63; }
+.day-hero-label { color: #82699f; }
+
+.day-hero-divider {
+  background: linear-gradient(180deg, transparent, rgba(109, 40, 217, 0.28), transparent);
+}
+
+.day-hero-stats strong { color: #3b1d63; }
+.day-hero-stats small { color: #7f679c; }
+
+.hero-nav {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(124, 58, 237, 0.18);
+  box-shadow: 0 8px 20px -18px rgba(76, 29, 149, 0.7);
+}
+
+.hero-nav-btn { color: #6d28d9; }
+.hero-nav-btn:hover { background: #ede0ff; color: #4c1d95; }
+
+.hero-date-input { color: #3b1d63; }
+.hero-date-input::-webkit-calendar-picker-indicator { filter: none; opacity: 0.6; }
+
+.btn-light {
+  background: #fff;
+  color: #6d28d9;
+  border-color: #ddc9fb;
+  box-shadow: 0 10px 22px -18px rgba(76, 29, 149, 0.8);
+}
+
+.btn-light:hover {
+  background: #7c3aed;
+  color: #fff;
+  border-color: #7c3aed;
 }

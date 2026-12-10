@@ -176,8 +176,8 @@
         .map(
           (row, index) => `<div class="between" style="gap:12px">
             <div class="emp-cell" style="min-width:0">
-              <span class="avatar-sm" style="background:${index === 0 ? "#e8f0ff" : "#f1f5fb"};color:${
-                index === 0 ? "#1d4ed8" : "#64748b"
+              <span class="avatar-sm" style="background:${index === 0 ? "#f3ecff" : "#f8f4ff"};color:${
+                index === 0 ? "#6d28d9" : "#6b5b88"
               }">${index + 1}</span>
               <div class="emp-meta">
                 <strong>${escapeHtml(row.employee_name)}</strong>

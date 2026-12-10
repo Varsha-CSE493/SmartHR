@@ -205,7 +205,7 @@
       data: data.daily,
       labelKey: "label",
       series: [
-        { key: "present", label: "Present", color: "#2563eb" },
+        { key: "present", label: "Present", color: "#7c3aed" },
         { key: "absent", label: "Absent", color: "#dc2626" },
         { key: "leave", label: "Leave", color: "#d97706" },
       ],

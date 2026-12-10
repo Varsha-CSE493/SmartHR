@@ -140,7 +140,7 @@
 
     if (!total) {
       return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}">
-        <circle cx="${size / 2}" cy="${size / 2}" r="${radius}" fill="none" stroke="#eef2f7" stroke-width="${stroke}"/>
+        <circle cx="${size / 2}" cy="${size / 2}" r="${radius}" fill="none" stroke="#f2ebfd" stroke-width="${stroke}"/>
         <text x="${size / 2}" y="${size / 2 + 4}" text-anchor="middle" class="chart-axis">No data</text>
       </svg>`;
     }
@@ -164,12 +164,12 @@
     return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" role="img" aria-label="${escapeHtml(
       config.title || "Donut chart"
     )}">
-      <circle cx="${size / 2}" cy="${size / 2}" r="${radius}" fill="none" stroke="#f1f5fb" stroke-width="${stroke}"/>
+      <circle cx="${size / 2}" cy="${size / 2}" r="${radius}" fill="none" stroke="#f7f1fe" stroke-width="${stroke}"/>
       ${rings}
-      <text x="${size / 2}" y="${size / 2 - 2}" text-anchor="middle" style="font-size:22px;font-weight:700;fill:#0f1b2d;font-family:var(--font)">
+      <text x="${size / 2}" y="${size / 2 - 2}" text-anchor="middle" style="font-size:22px;font-weight:700;fill:#241a3d;font-family:var(--font)">
         ${escapeHtml(config.centerValue || total)}
       </text>
-      <text x="${size / 2}" y="${size / 2 + 16}" text-anchor="middle" style="font-size:9.5px;fill:#6b7a90;letter-spacing:.08em;text-transform:uppercase;font-family:var(--font)">
+      <text x="${size / 2}" y="${size / 2 + 16}" text-anchor="middle" style="font-size:9.5px;fill:#7a6f93;letter-spacing:.08em;text-transform:uppercase;font-family:var(--font)">
         ${escapeHtml(config.centerLabel || "total")}
       </text>
     </svg>`;
@@ -191,7 +191,7 @@
       })
       .join(" ");
     return `<svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" aria-hidden="true">
-      <polyline points="${points}" fill="none" stroke="${color || "#2563eb"}" stroke-width="1.8"
+      <polyline points="${points}" fill="none" stroke="${color || "#7c3aed"}" stroke-width="1.8"
         stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`;
   }
