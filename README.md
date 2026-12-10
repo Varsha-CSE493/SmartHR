@@ -28,9 +28,9 @@ implementation — run it with `py -3 app.py`.
 | --- | --- |
 | **Dashboard** | KPI cards (headcount, present, absent, monthly payroll, attendance rate), 6-month payroll chart, 7-day attendance chart, department split, live activity feed, low-attendance watchlist |
 | **Employees** | Add, edit, delete, search (ID / name / department), filter by department, sort by ID, name, salary, department or join date, profile drawer with attendance and payroll history |
-| **Attendance** | Mark Present / Absent / Leave per employee per day, queue entries, process the queue in strict FIFO order, daily summary, monthly per-employee report and daily chart |
-| **Payroll** | Generate one slip or all slips, live net-salary preview, attendance-based deductions, salary slip view, ranking by net salary with bubble sort metrics, CSV export |
-| **Activity & Undo** | Full operation timeline, stack preview, one-click undo (and `Ctrl + Z`) for every supported operation |
+| **Attendance** | Mark Present / Absent / Leave per employee per day, day views with attendance rate, status filters, **Mark remaining present**, daily summary, monthly per-employee report and daily chart |
+| **Payroll** | Generate one slip or all slips, live net-salary preview, attendance-based deductions, salary slip view, ranking by net salary, CSV export |
+| **Activity & Undo** | Full operation timeline, one-click undo (and `Ctrl + Z`) for every supported operation |
 | **Reports** | Executive summary, highest / lowest paid, department roll-up, low-attendance list, and one-click CSV exports |
 
 ---
@@ -71,13 +71,13 @@ API endpoints. See [`docs/TEST_CASES.md`](docs/TEST_CASES.md).
 ## Five-minute demo script
 
 1. **Dashboard** — check the KPIs, the payroll trend and the low-attendance watchlist.
-2. **Employees** — search `EMP00`, sort by salary (watch the footer switch to *Bubble Sort · comparisons*),
-   open a profile, then add a new employee. Try a duplicate ID or a salary of `0` to see validation.
-3. **Attendance** — mark a colleague present, then click **Queue unmarked employees** and **Process queue
-   in FIFO order**; each entry is applied in arrival order.
+2. **Employees** — search `EMP00`, sort by salary, open a profile, then add a new employee.
+   Try a duplicate ID or a salary of `0` to see validation.
+3. **Attendance** — pick a date with the day stepper. Mark a colleague Present, then click
+   **Mark remaining present** to fill the unmarked rows. Filter the list by Present, Absent, Leave or Unmarked.
 4. **Payroll** — open **Run payroll for all**, set a 10% allowance and a bonus, generate, then open a
    salary slip. Switch the month selector to see history.
-5. **Activity & Undo** — press **Undo last action** (or `Ctrl + Z`). Deleted employees come back with
+5. **Activity & Undo** — press **Undo** (or `Ctrl + Z`). Deleted employees come back with
    their attendance and payroll history intact.
 
 ---
@@ -117,7 +117,7 @@ smarthr-project/
 │   ├── css/style.css           # design system
 │   └── js/                     # core.js, charts.js, app.js, views/*.js
 ├── templates/index.html        # application shell
-├── tests/test_smarthr.py       # 46 unit + API tests
+├── tests/test_smarthr.py       # 45 unit + API tests
 └── docs/
     ├── DATA_STRUCTURES.md      # structures, algorithms, complexities
     └── TEST_CASES.md           # test cases with expected output
@@ -170,7 +170,7 @@ order, array order, stack order, queue order), so you can open them and see the 
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
-| GET | `/api/bootstrap` | Departments, structure stats, undo state |
+| GET | `/api/bootstrap` | Departments, counts and undo state |
 | GET | `/api/dashboard` | All dashboard figures |
 | GET | `/api/employees?search=&sort=&direction=&department=` | Filtered + sorted employee list |
 | POST | `/api/employees` | Add employee |
